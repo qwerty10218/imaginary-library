@@ -406,3 +406,7 @@ check（含 build）、11 項單元測試、release gate、workflow、favicon �
 正式 ep03_noodle_shop.webp 更新為 1672×941，SHA-256 cdd3fa761e94c558717090865269ebf07af72eec2cb9eb6b4001fd0329a849e5；ep03.md 僅適配該圖 width／height，正文、看房圖、其他章節不改。原輸入、局部參考、兩次生成、舊正式圖與 approved-integration.json 保存於忽略的 _archive/source-packages/chatgpt/2026-11-06/rules-ep03-signs/，無唯一原件刪除。提示要求只修兩塊直式金字招牌、保留人物與構圖；最終採用依作者視覺確認，不宣稱生成字形機械校驗通過。
 
 前次提交 4b6cf069b3ae53de9e464daa01a8483062d29300 已 Push，但 Actions 42170281824 的 deploy-pages 發布步驟逾時，建置成功；正式站仍為先前版本。此次沿既有工作流程用更新提交重新發布，不改部署設定、不 force Push。新版本 check（含 build）、11 項單元測試、release gate 已通過；閱讀／release／圖示回歸、精確暫存樹獨立建置及線上內容一致性依本輪證據核對，寫入時未提前宣稱部署成功。iOS 實機未驗。
+
+## 2026-12-02 《規矩》第四章 Pages 發布
+
+作者已授權將第四章〈天寒了，喝口湯〉同步至既有 Pages。發布來源採用 12 月 2 日的局部修訂定稿。
