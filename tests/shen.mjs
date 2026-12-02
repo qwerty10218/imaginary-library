@@ -11,7 +11,8 @@ for(const width of [390,1440]){
  const page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
  await page.goto(base);await page.locator('.work-card').first().waitFor();
- assert.equal(await page.locator('.work-card').count(),3);
+ const works=JSON.parse(await fs.readFile('dist/data/works.json','utf8'));
+ assert.equal(await page.locator('.work-card').count(),works.works.length);
  const card=page.locator(`a[href="work.html?id=${id}"]`);
  assert.ok(await card.locator('img').evaluate(async img=>{await img.decode();return img.naturalWidth>0&&getComputedStyle(img).objectFit==='contain';}));
  await page.screenshot({path:`.local/shen/home-${width}.png`,fullPage:true});
@@ -36,9 +37,9 @@ for(const width of [390,1440]){
  assert.ok(saved);
  await page.locator('[data-language-toggle]').click();assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
  await page.locator('#settings-button').click();await page.locator('button[data-mode=scroll]').click();await page.locator('#settings .panel-head button').click();
- assert.match(await page.locator('#scroll-content').innerText(),/劳斯莱斯/);
+ assert.match(await page.locator('#scroll-content').innerText(),/老子想回家/);
  await page.locator('[data-language-toggle]').click();
- const body=await page.locator('#scroll-content > p').allTextContents().then(parts=>parts.join('\n'));assert.ok(body.trim().endsWith('「嘖，老子的勞斯萊斯呢？」'));
+ const body=await page.locator('#scroll-content > p').allTextContents().then(parts=>parts.join('\n'));assert.ok(body.trim().endsWith('「老子想回家。」'));
  assert.match(body,/胡林語/);
  assert.ok(await page.locator('#scroll-content').evaluate(el=>{const r=document.createRange();r.selectNodeContents(el.querySelector('p'));getSelection().removeAllRanges();getSelection().addRange(r);return getSelection().toString().length>0;}));
  await page.locator('#settings-button').click();await page.locator('button[data-mode=page]').click();await page.locator('#motion').selectOption('none');await page.locator('#settings .panel-head button').click();

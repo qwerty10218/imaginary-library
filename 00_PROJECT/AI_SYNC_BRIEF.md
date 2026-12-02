@@ -440,3 +440,7 @@ check（含 build）、11 項單元測試、release gate、workflow、favicon �
 ## 2026-12-02 《規矩》第四章 Pages 發布
 
 第四章及雙圖已獲作者發布授權。精確提交的建置與線上核對證據存於本機 .local/sync/rules-ep04-pages/。
+
+## 2026-12-02 《叫我沈總》新版第一篇發布
+
+此次 Pages 發布範圍為《叫我沈總》新版第一篇。逐檔核對證據保存於本機 .local/sync/shen-001-pages/。
