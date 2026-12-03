@@ -41,7 +41,9 @@ try{
   const originalCard=page.locator('.work-card').filter({has:page.locator('a[href="work.html?id=zhen-du-chuanyue"]')});
   assert.match(await originalCard.innerText(),/历史轻喜剧/);
   await originalCard.locator('a').click();await page.locator('#chapter-list a').first().waitFor();
-  assert.equal(await page.locator('#chapter-list a').count(),3);
+  const originalWork=works.find(work=>work.id==='zhen-du-chuanyue');
+  assert.ok(originalWork?.chapters.length>=3,'original launch chapters must remain available');
+  assert.equal(await page.locator('#chapter-list a').count(),originalWork.chapters.length);
   assert.match(await page.locator('#work-disclaimer').innerText(),/历史轻喜剧/);
   assert.match(await page.locator('#chapter-list').innerText(),/御花园遇和珅/);
   await page.screenshot({path:`.local/release/work-${width}.png`,fullPage:true});

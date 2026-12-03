@@ -8,7 +8,11 @@ async function walk(dir) {
   }
 }
 await walk('web/js'); await walk('scripts');
-execFileSync(process.execPath,['--test','tests/progress.test.mjs'],{stdio:'inherit'});
+const unitTests=(await fs.readdir('tests',{withFileTypes:true}))
+  .filter(entry=>entry.isFile() && entry.name.endsWith('.test.mjs'))
+  .map(entry=>`tests/${entry.name}`).sort();
+if (!unitTests.length) throw new Error('No unit tests found');
+execFileSync(process.execPath,['--test',...unitTests],{stdio:'inherit'});
 execFileSync(process.execPath,['scripts/build.mjs'],{stdio:'inherit'});
 const forbidden = /novel-reader|https?:\/\/[^\s'"]+\.supabase\.co|sb_publishable_|service_role|彼岸仍是人間|顧清宇|audio-manager/;
 async function audit(dir) {
@@ -19,4 +23,4 @@ async function audit(dir) {
   }
 }
 await audit('dist');
-console.log('Syntax, progress tests, build and public-content audit passed.');
+console.log('Syntax, unit tests, build and public-content audit passed.');
