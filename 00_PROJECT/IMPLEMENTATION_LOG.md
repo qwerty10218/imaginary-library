@@ -519,3 +519,7 @@ check（含 build）、11 項單元測試、release gate、workflow、favicon �
 ## 2026-12-03 發布檢查技術債修正
 
 作者授權直接 Push main。保留首作原有前三章與封面發布基準，移除章數上限，允許連載及完結狀態；release 瀏覽器測試的目錄數量改依建置索引；check 自動發現全部 tests/*.test.mjs。新增七項獨立發布 gate 測試，皆在隔離測試資料通過；三個修改腳本語法檢查通過。未修改正文、素材、UI、閱讀器、套件或 Pages workflow。本次遠端基準 fd5976f；ChatGPT 環境無法完整 clone／存取作者本機，完整建置及全部單元測試由現有 Pages CI 在部署前執行。寫入此紀錄時尚未確認新提交的部署及線上回歸；以實際 Actions 結果為準。作者本機後續先核對 git status 與遠端差異，不覆蓋未提交工作。
+
+## 2026-12-07 《台南少年追風記》EP.07〈星夜裡的人〉發布準備
+
+新增《台南少年追風記》EP.07〈星夜裡的人〉（翔宇篇）正文 `content/works/tainan-youth-wind/chapters/ep07.md`、配歌 `web/assets/music/the-loner.mp3`（Mary See the Future 先知瑪莉〈星夜裡的人〉），更新 `content/works/tainan-youth-wind/metadata.json` 與 `00_PROJECT/CREATIVE_MEMORY_台南少年追風記.md`。本機已先安全對齊遠端 `69bfb25`，來源原件與雜湊保存於忽略的 `_archive/source-packages/chatgpt/2026-12-07/tainan-ep07/`；根目錄舊有《規矩》第四章兩份本機檔亦歸檔至 `2026-12-07/rules-ep04-local-archive/`。寫入時尚未 Push 或部署，以實際提交與 Pages 驗證結果為準。
