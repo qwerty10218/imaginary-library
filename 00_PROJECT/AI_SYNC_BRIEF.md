@@ -452,3 +452,7 @@ check（含 build）、11 項單元測試、release gate、workflow、favicon �
 ## 2026-12-07 《台南少年追風記》EP.07〈星夜裡的人〉發布
 
 此次 Pages 發布範圍為《台南少年追風記》EP.07〈星夜裡的人〉正文、配歌 `web/assets/music/the-loner.mp3`、`metadata.json` 與 `CREATIVE_MEMORY_台南少年追風記.md`。本機已對齊遠端 `69bfb25` 並保留既有未提交本機差異於工作區／暫存備份；實際部署 SHA 與線上逐檔比對證據保存於 `.local/sync/ep07-2026-12-07/`。
+
+## 2026-12-07 EP.07 合租設定與頂樓煙火場景更新
+
+同步《台南少年追風記》EP.07〈星夜裡的人〉合租公寓、超商特調與中秋煙火修訂版及 `CREATIVE_MEMORY_台南少年追風記.md`（含 EP.01 居住詞彙備忘，不更動已發布前六章）。

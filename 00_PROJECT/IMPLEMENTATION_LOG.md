@@ -523,3 +523,7 @@ check（含 build）、11 項單元測試、release gate、workflow、favicon �
 ## 2026-12-07 《台南少年追風記》EP.07〈星夜裡的人〉發布準備
 
 新增《台南少年追風記》EP.07〈星夜裡的人〉（翔宇篇）正文 `content/works/tainan-youth-wind/chapters/ep07.md`、配歌 `web/assets/music/the-loner.mp3`（Mary See the Future 先知瑪莉〈星夜裡的人〉），更新 `content/works/tainan-youth-wind/metadata.json` 與 `00_PROJECT/CREATIVE_MEMORY_台南少年追風記.md`。本機已先安全對齊遠端 `69bfb25`，來源原件與雜湊保存於忽略的 `_archive/source-packages/chatgpt/2026-12-07/tainan-ep07/`；根目錄舊有《規矩》第四章兩份本機檔亦歸檔至 `2026-12-07/rules-ep04-local-archive/`。寫入時尚未 Push 或部署，以實際提交與 Pages 驗證結果為準。
+
+## 2026-12-07 EP.07〈星夜裡的人〉合租公寓與頂樓煙火場景修訂
+
+依作者確認更新 `content/works/tainan-youth-wind/chapters/ep07.md` 與 `00_PROJECT/CREATIVE_MEMORY_台南少年追風記.md`：正式確立大三合租台南三房一廳老公寓與頂樓共用曬衣場設定，修正客廳拆鞋→房間藏床底與客廳翻閱《初級會計學》空間動線，並補寫超商特調、仙女棒與中秋老城區煙火高潮段落。寫入時尚未 Push 或部署，以實際提交與 Pages 驗證為準。
