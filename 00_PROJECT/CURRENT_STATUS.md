@@ -438,3 +438,7 @@ check（含 build）、11 項單元測試、release gate、workflow、favicon �
 ## 2026-12-11 EP.08 作者驗收與發布授權
 
 作者已確認 EP.08 本機成果並指示推送，將沿用 main 的既有 Pages 流程。部署以實際 Actions 與 Pages 狀態確認。
+
+## 2026-12-11 EP.08 章首標籤調整
+
+EP.08 章首標籤調整已完成本機驗收。作者已授權推送，待 GitHub Pages 部署與線上驗證。
