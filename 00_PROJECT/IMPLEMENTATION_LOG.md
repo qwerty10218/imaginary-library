@@ -527,3 +527,19 @@ check（含 build）、11 項單元測試、release gate、workflow、favicon �
 ## 2026-12-07 EP.07〈星夜裡的人〉合租公寓與頂樓煙火場景修訂
 
 依作者確認更新 `content/works/tainan-youth-wind/chapters/ep07.md` 與 `00_PROJECT/CREATIVE_MEMORY_台南少年追風記.md`：正式確立大三合租台南三房一廳老公寓與頂樓共用曬衣場設定，修正客廳拆鞋→房間藏床底與客廳翻閱《初級會計學》空間動線，並補寫超商特調、仙女棒與中秋老城區煙火高潮段落。寫入時尚未 Push 或部署，以實際提交與 Pages 驗證為準。
+
+## 2026-12-11 EP.08〈鹿〉本機整合與驗收
+
+以作者唯一附件逐位元入庫，新增 `ep08` 索引及 `deer-demo` 配歌，並在創作記憶補記夢淇與大二宿舍期時間線。現有閱讀器與播放器直接讀取索引；EP.07 和 EP.08 依目錄順序互相導航。
+
+`npm run check`、`npm test`（18 項單元測試）、`npm run build`、release gate、`tests/workflow.mjs`、`tests/release.mjs` 與 `tests/chapter-music.mjs` 通過。Edge 在 390px 手機模擬與 1440px 桌面檢查三種主題、逐頁翻讀、滾動與繁簡、目錄、重載、前後章、歌詞換行和街聲連結；Demo 可播放、暫停、定位與調音量，範圍請求回應 206。既有 15 章可直接載入，7 首配歌對應正確。建置共 4 部作品、16 章，原有產物僅作品索引有差異。測試腳本及截圖位於忽略區 `.local/ep08-qa/`。
+
+`tests/tainan.mjs` 與 `tests/ep06.mjs` 的六章固定預期已在整合前確認失敗。實機 Safari 未驗。
+
+## 2026-12-11 EP.08 引用與詞彙註解驗收
+
+EP.08 延伸聆聽改用具標籤的 YouTube 連結，三行歌詞沿用 Markdown 引用，閱讀器取消引用的首行縮排與左右對齊，增加左側引線。沿用文化註解及註腳流程，新增 11 個指定詞，重用「魯蛇」與「被當」的既有定義。既有 15 章的 Markdown 建置產物逐位元一致。Edge 390／1440px 實測三種主題、翻頁與滾動、註解、連結、目錄、重載和播放器。YouTube 頁面與 oEmbed 均回應 200。
+
+## 2026-12-11 EP.08 正式同步準備
+
+作者已驗收 EP.08 並指示直接推送。發布範圍含正文、配歌、註解、章節索引與所需建置及閱讀器樣式。本地 HEAD、origin/main 及既有 Pages 部署均以 ecae93e 起始。正式部署結果另以當次 Actions、deployment SHA 與線上逐檔比對為準。

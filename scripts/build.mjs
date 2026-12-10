@@ -9,7 +9,7 @@ const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const fail = message => { throw new Error(`作品資料錯誤：${message}`); };
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 function withCulturalNotes(markdown, notes, label, chapter) {
-  const appendix = markdown.match(/\n---\s*\n\s*## 文化註解\s*\n([\s\S]*?)\n## 延伸聆聽\s*\n[\s\S]*$/);
+  const appendix = markdown.match(/\n---\s*\n\s*## 文化註解\s*\n([\s\S]*?)\n## 延伸聆聽\s*\n([\s\S]*)$/);
   if (!appendix) fail(`${label} 缺少文化註解與延伸聆聽段落`);
   const listed = [...appendix[1].matchAll(/^- \*\*註(\d+)｜([^*]+)\*\*：(.+)$/gm)];
   const ids = Object.keys(notes);
@@ -20,11 +20,15 @@ function withCulturalNotes(markdown, notes, label, chapter) {
   const refs = [...markdown.slice(0,appendix.index).matchAll(/\[註(\d+)\]/g)].map(match=>match[1]);
   if (refs.length !== ids.length || ids.some(id=>refs.filter(ref=>ref===id).length!==1)) fail(`${label} 正文註碼與資料檔不一致`);
   const originalBody = markdown.slice(0,appendix.index);
-  const opening = originalBody.match(/^# ([^\n]+)\n\n> ([^\n]+)\n>\n> 延伸聆聽：([^\n]+)\n\n/);
-  if (!opening || !chapter.title.endsWith(`｜${opening[1]}`)) fail(`${label} 章節標題或開篇資訊不符`);
-  const body = (`# ${chapter.title}\n\n` + originalBody.slice(opening[0].length)).replace(/\[註(\d+)\]/g,(_,id)=>`<sup class="fn-ref">〔${id}〕</sup>`);
+  const heading = originalBody.match(/^# ([^\n]+)\n\n/);
+  if (!heading || !chapter.title.endsWith(`｜${heading[1]}`)) fail(`${label} 章節標題不符`);
+  const opening = originalBody.match(/^# [^\n]+\n\n> [^\n]+\n>\n> 延伸聆聽：([^\n]+)\n\n/);
+  const listening = opening?.[1] ?? appendix[2].trim();
+  if (!listening) fail(`${label} 缺少延伸聆聽內容`);
+  const content = opening ? `# ${chapter.title}\n\n` + originalBody.slice(opening[0].length) : originalBody;
+  const body = content.replace(/\[註(\d+)\]/g,(_,id)=>`<sup class="fn-ref">〔${id}〕</sup>`);
   const footnotes = ids.map(id=>`<p>〔${id}〕${escapeHtml(notes[id].term)}：${escapeHtml(notes[id].explanation)}</p>`).join('\n');
-  return `${body.trimEnd()}\n\n## 延伸聆聽\n\n${opening[3]}\n\n<section class="footnotes">\n${footnotes}\n</section>\n`;
+  return `${body.trimEnd()}\n\n## 延伸聆聽\n\n${listening}\n\n<section class="footnotes">\n${footnotes}\n</section>\n`;
 }
 if (path.dirname(root) !== process.cwd()) throw new Error('Invalid build directory');
 

@@ -44,6 +44,17 @@ dialog{color:var(--ink);background:var(--page);border:1px solid var(--line);padd
 @media(max-width:959px){:root{--page-pad:30px;--book-height:calc(100dvh - 274px)}.site-header{height:72px;margin:0 24px}.reading-room{max-width:660px;padding-top:22px}.prototype-label{display:none}.spread{grid-template-columns:1fr}.spread:after{display:none}.sheet:nth-child(2){display:none}.reading-heading h1{font-size:25px}.room-footer{margin-top:6px}.reading-heading{margin-bottom:20px}.sheet{padding-top:20px;padding-bottom:16px}}
 @media(max-width:599px){:root{--page-pad:25px;--book-height:calc(100dvh - 261px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.site-header{height:calc(65px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);margin:0 20px}.brand{font-size:17px;gap:10px}.brand-mark{width:29px;height:32px;font-size:19px}.brand small{font-size:6px;letter-spacing:.16em;margin-top:5px}.desktop-label{display:none}.reading-room{padding:19px 19px 0}.reading-heading h1{font-size:22px}.reading-heading .eyebrow{font-size:8px;margin-bottom:6px}.reading-heading{margin-bottom:17px}.byline{font-size:10px;margin-top:6px}.book{min-height:260px}.sheet{padding-top:17px;padding-bottom:12px}.page-running{font-size:8px;height:25px}.page-number{height:22px;font-size:9px}.prose h1{font-size:1.4em;margin-top:8px;margin-bottom:22px}.prose{letter-spacing:.025em}.reading-navigation{padding:15px 0 0;gap:22px}.room-footer{margin:3px 22px 0;padding-bottom:calc(12px + env(safe-area-inset-bottom));font-size:8px}.room-footer>span:first-child{display:none}.room-footer>span:last-child{margin:auto}.scroll-content{padding:26px 22px}.panel{height:auto;max-height:88dvh;width:100%;max-width:none;margin:auto 0 0;border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom)}.page-footnotes{font-size:11px;margin-top:12px;padding-top:8px}.empty-library h1{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* Quotes with verse line breaks and standalone source links keep natural spacing. */
+.prose blockquote:has(> p > br) {
+  margin-inline: .7em 0;
+  padding-inline-start: .85em;
+  border-inline-start: 2px solid var(--accent);
+}
+.prose blockquote:has(> p > br) > p,
+.prose h2 + p:has(> a:only-child) {
+  text-align: start;
+  text-indent: 0;
+}
 .prose .continued-block{text-indent:0}
 
 /* MVP library, work detail and chapter navigation. */

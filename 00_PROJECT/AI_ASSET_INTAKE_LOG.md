@@ -140,3 +140,17 @@ check（含 build）、11 項單元測試、release gate、workflow、favicon �
 正式 ep03_noodle_shop.webp 更新為 1672×941，SHA-256 cdd3fa761e94c558717090865269ebf07af72eec2cb9eb6b4001fd0329a849e5；ep03.md 僅適配該圖 width／height，正文、看房圖、其他章節不改。原輸入、局部參考、兩次生成、舊正式圖與 approved-integration.json 保存於忽略的 _archive/source-packages/chatgpt/2026-11-06/rules-ep03-signs/，無唯一原件刪除。提示要求只修兩塊直式金字招牌、保留人物與構圖；最終採用依作者視覺確認，不宣稱生成字形機械校驗通過。
 
 前次提交 4b6cf069b3ae53de9e464daa01a8483062d29300 已 Push，但 Actions 42170281824 的 deploy-pages 發布步驟逾時，建置成功；正式站仍為先前版本。此次沿既有工作流程用更新提交重新發布，不改部署設定、不 force Push。新版本 check（含 build）、11 項單元測試、release gate 已通過；閱讀／release／圖示回歸、精確暫存樹獨立建置及線上內容一致性依本輪證據核對，寫入時未提前宣稱部署成功。iOS 實機未驗。
+
+## 2026-12-11 EP.08〈鹿〉正文與 Demo 音檔接收
+
+- 唯一正文附件 `gemini-code-1796941078945.md`（13,847 bytes，SHA-256 `fe60df0cf7f5deffa4e13e5668a83f9ee70969a67bd4c9883777053fa46e4921`）逐位元存為 `content/works/tainan-youth-wind/chapters/ep08.md`。來源附件保留原處。
+- 根目錄作者提供的 `告五人 Accusefive - 鹿 demo.mp3`（10,545,947 bytes，SHA-256 `baf5c583c4e0d75a46bb6e5e80bb76e0fddf3dc02139f6452277ee43ec1987f2`）複製至 `web/assets/music/deer-demo.mp3`，未重編碼。檔名及內嵌標題標示 Demo，ffprobe 實測 263.07 秒，與街聲原始頁標示的 4:22 相近。
+- 兩份原件及 SHA-256 對照保存在忽略區 `_archive/source-packages/chatgpt/2026-12-11/tainan-ep08/`。比對來源、歸檔、正式檔與建置產物一致後，清理根目錄音檔副本。音檔與正文歌詞的公開使用權限待確認，僅完成本機預覽。
+
+## 2026-12-11 作者指定的連結與註解調整
+
+EP.08 依作者本輪指示將延伸聆聽改為 YouTube Demo 歌詞影片（zg7xZu0Sheg），新增 11 處註碼及章尾註解。移除註碼後的正文（含歌詞引用）與原件逐位元相同。調整後來源檔 SHA-256 為 `873ee6285d68ea6fdf6920ee897f4fb35f2663fe39133f4bf07c27272ada817c`，前記保留原始附件雜湊。
+
+## 2026-12-11 EP.08 正式同步準備
+
+發布版歌詞保留兩處 Markdown 強制換行，將行尾空格改為反斜線語法。原詞、標點及渲染換行一致。發布候選正文 SHA-256 為 `a850126ae2c2523682a05a5a943934f647c3a485706bca94ee7e19d2e19bb1ba`。
