@@ -442,3 +442,7 @@ check（含 build）、11 項單元測試、release gate、workflow、favicon �
 ## 2026-12-11 EP.08 章首標籤調整
 
 EP.08 章首標籤調整已完成本機驗收。作者已授權推送，待 GitHub Pages 部署與線上驗證。
+
+## 2026-12-15 台南少年追風記 EP.01、EP.03
+
+EP.01、EP.03 重寫。check、18 項單元測試、build、release gate 通過。正式部署結果以對應 Actions 為準。
